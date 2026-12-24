@@ -227,6 +227,12 @@ st.markdown(
         font-size: .78rem;
         font-weight: 800;
     }
+    .distance {
+        color: var(--muted);
+        font-size: .78rem;
+        font-weight: 700;
+        text-align: center;
+    }
     .instrument {
         color: var(--navy);
         font-size: 1.15rem;
@@ -301,6 +307,7 @@ def database_summary() -> tuple[int, int, pd.DataFrame]:
 def render_result(rank: int, result: dict) -> None:
     path = Path(result["file_path"])
     score = 100 * np.exp(-result["distance"] / 10)
+    distance = float(result["distance"])
     instrument = INSTRUMENT_NAMES.get(
         result["instrument"],
         result["instrument"].replace("_", " ").title(),
@@ -311,6 +318,7 @@ def render_result(rank: int, result: dict) -> None:
         <div class="result-card">
             <div class="rank-row">
                 <span class="rank">Kết quả #{rank:02d}</span>
+                <span class="distance">Khoảng cách: {distance:.4f}</span>
                 <span class="score">{score:.1f}% tương đồng</span>
             </div>
             <div class="instrument">{instrument}</div>
